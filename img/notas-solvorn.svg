@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- copia de Notas_Solvorn/web/logo.svg (lo genera herramientas/iconos.js) -->
+  <defs>
+    <linearGradient id="bosque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12473F"/><stop offset="1" stop-color="#07211C"/></linearGradient>
+    <linearGradient id="oro" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="105"><stop offset="0" stop-color="#FFD36A"/><stop offset="1" stop-color="#D4891A"/></linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="60" fill="url(#bosque)"/>
+  <g fill="none" stroke="url(#oro)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M49,50.5 a11,11 0 0 1 22,0 v16 a11,11 0 0 1 -22,0 z"/>
+    <path d="M39,67.5 a21,21 0 0 0 42,0"/>
+    <path d="M60,88.5 V99.5"/>
+    <path d="M48,99.5 H72"/>
+    <path d="M60,20.5 L60,26.5"/>
+    <path d="M38.8,29.3 L43,33.5"/>
+    <path d="M81.2,29.3 L77,33.5"/>
+    <path d="M30,50.5 L36,50.5"/>
+    <path d="M84,50.5 L90,50.5"/>
+  </g>
+</svg>

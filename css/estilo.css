@@ -1,0 +1,98 @@
+/* Solvorn World — estilo común de la página (mismo diseño que las apps: fondo noche, líneas finas, un acento dorado) */
+:root {
+  --fondo: #04100d;
+  --bosque: linear-gradient(180deg, #0c3029 0%, #082119 30%, #04100d 65%, #020705 100%);
+  --linea: #1f3a33;
+  --texto: #ece8df;
+  --texto-suave: #9aa39d;
+  --acento: #e8b54a;
+  --acento-alto: #ffd36a;
+  --acento-bajo: #d4891a;
+  --acento-suave: rgba(232, 181, 74, .12);
+  --plomo: #1b1816;
+  --plomo-linea: #2c2622;
+  --radio: 14px;
+  --ancho: 760px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--fondo); }
+body {
+  min-height: 100vh; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: var(--texto);
+  background: var(--bosque) no-repeat; background-attachment: fixed; line-height: 1.6;
+  display: flex; flex-direction: column;
+}
+a { color: var(--acento); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+
+/* Cabecera y pie */
+.cabecera, .pie, main { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 22px; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--linea); }
+.marca { color: var(--texto); font-weight: 300; letter-spacing: .28em; text-transform: uppercase; font-size: .9rem; }
+.marca b { font-weight: 500; color: var(--acento); }
+.marca:hover { text-decoration: none; }
+.menu { display: flex; gap: 20px; font-size: .92rem; }
+.menu a { color: var(--texto-suave); }
+.menu a:hover, .menu a[aria-current] { color: var(--acento); text-decoration: none; }
+main { flex: 1; padding-top: 48px; padding-bottom: 56px; }
+.pie { padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--linea); color: var(--texto-suave); font-size: .85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* Textos */
+h1 { font-weight: 300; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; letter-spacing: .01em; }
+h2 { font-weight: 400; font-size: 1.3rem; margin: 40px 0 12px; color: var(--texto); }
+h3 { font-weight: 500; font-size: 1rem; margin: 22px 0 6px; }
+p, li { color: var(--texto); }
+.suave { color: var(--texto-suave); }
+.entrada { font-size: 1.1rem; color: var(--texto-suave); margin-top: 14px; max-width: 560px; }
+.raya { width: 48px; height: 2px; margin: 22px 0; background: linear-gradient(90deg, var(--acento-alto), var(--acento-bajo)); border: 0; }
+
+/* Tarjetas de apps */
+.apps { display: grid; gap: 16px; margin-top: 18px; }
+.app {
+  display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: var(--radio);
+  background: var(--plomo); border: 1px solid var(--plomo-linea); color: var(--texto);
+  transition: border-color .2s;
+}
+.app:hover { border-color: var(--acento); text-decoration: none; }
+.app img { width: 64px; height: 64px; flex: none; }
+.app h3 { margin: 0 0 2px; }
+.app p { color: var(--texto-suave); font-size: .93rem; }
+.etiqueta { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 99px; font-size: .72rem; font-weight: 400; color: var(--acento); border: 1px solid var(--acento); vertical-align: 2px; }
+.app.pronto { opacity: .55; }
+.app.pronto:hover { border-color: var(--plomo-linea); }
+
+/* Ficha de una app */
+.ficha { display: flex; align-items: center; gap: 22px; }
+.ficha img { width: 96px; height: 96px; flex: none; }
+.lista { list-style: none; display: grid; gap: 12px; margin-top: 8px; }
+.lista li { padding-left: 18px; position: relative; }
+.lista li::before { content: ''; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); }
+.boton {
+  display: inline-block; margin-top: 24px; padding: 11px 22px; border-radius: 99px; font-weight: 500;
+  color: #1a1206; background: linear-gradient(180deg, var(--acento-alto), var(--acento-bajo));
+}
+.boton:hover { text-decoration: none; filter: brightness(1.08); }
+.boton.borde { color: var(--acento); background: none; border: 1px solid var(--acento); margin-left: 10px; }
+.aviso { margin-top: 24px; padding: 14px 16px; border-radius: var(--radio); border: 1px solid var(--linea); background: var(--acento-suave); color: var(--texto-suave); font-size: .93rem; }
+
+/* Política (texto largo) */
+.documento p, .documento li { color: #d6d2c9; }
+.documento ul { padding-left: 20px; display: grid; gap: 10px; margin-top: 8px; }
+.documento strong { color: var(--texto); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .94rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { color: var(--texto-suave); font-weight: 500; }
+code { font-family: Consolas, monospace; font-size: .85em; color: var(--texto-suave); }
+
+/* Apoyar */
+.qr { margin: 26px auto 0; max-width: 300px; border-radius: var(--radio); overflow: hidden; border: 1px solid var(--linea); }
+.centro { text-align: center; }
+.centro .entrada { margin-left: auto; margin-right: auto; }
+
+@media (max-width: 560px) {
+  .cabecera { flex-direction: column; align-items: flex-start; }
+  .ficha { flex-direction: column; align-items: flex-start; }
+  .boton.borde { margin-left: 0; }
+  main { padding-top: 34px; }
+}
