@@ -96,3 +96,20 @@ code { font-family: Consolas, monospace; font-size: .85em; color: var(--texto-su
   .boton.borde { margin-left: 0; }
   main { padding-top: 34px; }
 }
+
+/* Donaciones: lista centrada, botón de descarga y tarjetas de montos */
+.lista-centro { list-style: none; display: inline-grid; gap: 6px; margin-top: 12px; text-align: left; }
+.lista-centro li { padding-left: 18px; position: relative; color: var(--texto-suave); }
+.lista-centro li::before { content: ''; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); }
+.centro .entrada + .lista-centro + .entrada { margin-top: 18px; }
+.boton.descarga { display: block; margin: 14px auto 0; max-width: 300px; padding: 11px; }
+.montos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 480px; margin: 22px auto 0; }
+.montos button {
+  font: inherit; cursor: pointer; padding: 12px 4px; border-radius: var(--radio); display: grid; gap: 2px;
+  border: 1px solid var(--plomo-linea); background: var(--plomo); color: var(--texto); transition: border-color .2s;
+}
+.montos button:hover, .montos button.activo { border-color: var(--acento); }
+.montos button.activo { background: var(--acento-suave); }
+.montos b { font-size: 1.25rem; font-weight: 500; color: var(--acento); }
+.montos small { color: var(--texto-suave); font-size: .78rem; line-height: 1.3; }
+.aviso-copiado { font-size: .9rem; min-height: 1.4em; margin-top: 6px; }

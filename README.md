@@ -9,7 +9,7 @@ Es HTML y CSS puro: no hay nada que compilar. Se edita aquí y se publica con un
 | `/` | `index.html` | Portada con la lista de apps |
 | `/notas/` | `notas/index.html` | Ficha de Notas Solvorn |
 | `/notas/privacidad/` | `notas/privacidad/index.html` | Política de privacidad (la enlaza Google Play) |
-| `/apoyar/` | `apoyar/index.html` | Donaciones por Yape (`img/yape-qr.jpg`) |
+| `/apoyar/` | `apoyar/index.html` | «Donaciones»: QR de Yape (`img/yape-qr.jpg`), botón «Descargar QR» y tarjetas de montos (S/ 1, 3, 5 y 12) |
 
 Otros archivos: `css/estilo.css` (estilo común), `img/notas-solvorn.svg` (copia del logo de Notas, que lo genera
 `herramientas/iconos.js` en ese proyecto), `.nojekyll` (para que GitHub publique los archivos tal cual).
@@ -17,10 +17,13 @@ Otros archivos: `css/estilo.css` (estilo común), `img/notas-solvorn.svg` (copia
 ## Reglas
 
 - **Yape nunca se enlaza desde las apps ni desde Google Play.** La política de pagos de Google Play no deja mandar al usuario a
-  pagar por fuera, ni siquiera donaciones. Por eso la política de privacidad no tiene menú ni enlace a «Apoyar».
+  pagar por fuera, ni siquiera donaciones. Por eso la política de privacidad no tiene menú ni enlace a «Apoyarnos».
+- **Los botones de montos no abren Yape.** Yape no tiene enlace ni esquema público con monto fijo para cuentas personales
+  (solo pasarelas o Yape Empresa, con comisión). Las tarjetas marcan el monto y lo copian al portapapeles; el usuario escanea el
+  QR y escribe el monto. El enlace «Descargar QR» usa el atributo `download` para guardar la imagen en el teléfono.
 - **La política de Notas** es copia de `../Notas_Solvorn/recursos/politica-privacidad.md`: si cambia una, cambiar la otra y la fecha.
 - **Nueva app:** crear su carpeta (`nombre/index.html` y `nombre/privacidad/index.html`) y agregar su tarjeta en `index.html`.
 - **Dominio propio (más adelante):** comprarlo, ponerlo en GitHub → Settings → Pages → Custom domain y configurar el DNS como
   indica GitHub. Después cambiar la dirección de la política en Play Console.
 
-Última revisión: 08-12-2026.
+Última revisión: 09-12-2026.

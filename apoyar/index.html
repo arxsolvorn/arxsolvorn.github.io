@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apoyar a Solvorn World</title>
-  <meta name="description" content="Si las apps de Solvorn World te sirven, puedes apoyar con un café por Yape.">
+  <title>Donaciones — Solvorn World</title>
+  <meta name="description" content="Si Notas Solvorn te es de utilidad, puedes apoyar la causa con una donación por Yape.">
   <link rel="icon" href="../img/notas-solvorn.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/estilo.css">
 </head>
@@ -14,22 +14,56 @@
     <a class="marca" href="../">Solvorn <b>World</b></a>
     <nav class="menu">
       <a href="../">Apps</a>
-      <a href="./" aria-current="page">Apoyar</a>
+      <a href="./" aria-current="page">Apoyarnos</a>
     </nav>
   </header>
 
   <main class="centro">
-    <h1>Invítame un café</h1>
-    <p class="entrada">Las apps de Solvorn World son gratis y sin anuncios. Si te sirven y quieres apoyar, puedes donar lo que
-      quieras por Yape. No desbloquea nada: es un gracias.</p>
+    <h1>Donaciones</h1>
+    <p class="entrada">La aplicación Notas Solvorn tiene:</p>
+    <ul class="lista-centro">
+      <li>comandos de voz</li>
+      <li>reconoce tu voz</li>
+      <li>notas incorporadas</li>
+      <li>no recopila datos, ni cuentas, ni rastreos</li>
+    </ul>
+    <p class="entrada">Si te es de utilidad y quieres apoyar la causa, puedes donarnos lo que gustes :D</p>
 
     <div class="qr"><img src="../img/yape-qr.jpg" alt="Código QR de Yape para donar a Solvorn World"></div>
-    <p class="suave" style="margin-top:14px">Escanéalo desde la app de Yape o de tu banco.</p>
+    <!-- «download» hace que el navegador guarde la imagen en vez de abrirla: para yapear con un QR hay que tenerlo en el teléfono. -->
+    <a class="boton descarga" href="../img/yape-qr.jpg" download="yape-solvorn-world.jpg">Descargar QR</a>
+
+    <!-- Yape no tiene enlace con monto fijo para cuentas personales: estas tarjetas son una guía y copian el monto al tocarlas. -->
+    <div class="montos">
+      <button type="button" data-monto="1"><b>S/ 1</b><small>cafecito</small></button>
+      <button type="button" data-monto="3"><b>S/ 3</b><small>café grande</small></button>
+      <button type="button" data-monto="5"><b>S/ 5</b><small>café con pan</small></button>
+      <button type="button" data-monto="12"><b>S/ 12</b><small>ultra capuchino</small></button>
+    </div>
+    <p class="suave" style="margin-top:14px">Escanéalo desde la app de Yape o de tu banca móvil.</p>
+    <p class="suave aviso-copiado" aria-live="polite"></p>
   </main>
 
   <footer class="pie">
     <span>Solvorn World · Arequipa, Perú</span>
     <a href="mailto:solvorn.earthrune@gmail.com">solvorn.earthrune@gmail.com</a>
   </footer>
+
+  <script>
+    // Al tocar una tarjeta se marca y se copia el monto al portapapeles (si el navegador lo permite).
+    var aviso = document.querySelector('.aviso-copiado');
+    document.querySelectorAll('.montos button').forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        document.querySelectorAll('.montos button').forEach(function (b) { b.classList.remove('activo'); });
+        boton.classList.add('activo');
+        var monto = boton.dataset.monto;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(monto).then(function () {
+            aviso.textContent = 'Monto S/ ' + monto + ' copiado. Pégalo en Yape al yapear.';
+          }, function () { aviso.textContent = ''; });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
