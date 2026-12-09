@@ -110,11 +110,55 @@ code { font-family: Consolas, monospace; font-size: .85em; color: var(--texto-su
 .descarga:hover { text-decoration: none; filter: brightness(1.08); }
 .montos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 480px; margin: 22px auto 0; text-align: center; }
 .montos button {
-  font: inherit; cursor: pointer; padding: 12px 4px; border-radius: var(--radio); display: grid; gap: 2px;
+  font: inherit; cursor: pointer; padding: 8px 4px 10px; border-radius: var(--radio); display: grid; justify-items: center;
   border: 1px solid var(--plomo-linea); background: var(--plomo); color: var(--texto); transition: border-color .2s;
 }
 .montos button:hover, .montos button.activo { border-color: var(--acento); }
 .montos button.activo { background: var(--acento-suave); }
-.montos b { font-size: 1.25rem; font-weight: 500; color: var(--acento); }
-.montos small { color: var(--texto-suave); font-size: .78rem; line-height: 1.3; }
+.montos b { font-size: 1.15rem; font-weight: 500; color: var(--acento); }
+.montos small { color: var(--texto-suave); font-size: .76rem; line-height: 1.3; }
 .aviso-copiado { font-size: .9rem; min-height: 1.4em; margin-top: 6px; text-align: center; }
+
+/* Dibujos de los cafés (ilustración a color) y su humito al tocarlos */
+.montos svg { width: 100%; max-width: 100px; height: auto; overflow: visible; }
+.montos svg * { stroke: #2a1a10; stroke-width: 1.6; stroke-linejoin: round; }
+.montos .taza { fill: #ece8df; }
+.montos .plato { fill: #c9c2b4; }
+.montos .liquido { fill: #6b3f22; }
+.montos .pan { fill: #d9a35a; }
+.montos .detalle { fill: none; stroke: #8a5a24; }
+.montos .espuma { fill: #f3e6cf; }
+.montos .canela { fill: #8a5a24; stroke: none; }
+.montos .vaso { fill: rgba(236, 232, 223, .25); }
+.montos .asa { fill: none; stroke: #ece8df; stroke-width: 4; }
+.montos .vapor path { fill: none; stroke: #ece8df; stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
+.humeando .vapor path { animation: humo 1.8s ease-out 2; }
+.humeando .vapor path:nth-child(2) { animation-delay: .25s; }
+.humeando .vapor path:nth-child(3) { animation-delay: .5s; }
+.humeando svg { animation: saltito .35s ease-out; transform-origin: 50% 100%; }
+@keyframes humo { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes saltito { 50% { transform: scale(1.06); } }
+/* Café con pan: se unta la mantequilla. Ultra capuchino: caen trocitos de chocolate. Quedan puestos mientras la taza está marcada. */
+.montos .mantequilla { fill: #fff1a8; stroke: #c9a227; stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: left center; }
+.humeando .mantequilla { animation: untar .75s linear .28s both; }
+/* El cuchillito entra, pasa sobre el pan untando la mantequilla y se va */
+.montos .cuchillo { opacity: 0; }
+.montos .cuchillo path { stroke-width: .8; }
+.montos .hoja { fill: #d5d9dc; }
+.montos .mango { fill: #6b3f22; }
+.humeando .cuchillo { animation: untar-cuchillo 1.15s ease-in-out .1s both; }
+@keyframes untar-cuchillo {
+  0% { opacity: 0; transform: translate(-2px, -7px); }
+  15% { opacity: 1; transform: translate(0, 0); }
+  40% { transform: translate(7px, .6px); }
+  60% { transform: translate(12px, -.4px); }
+  80% { opacity: 1; transform: translate(18px, 0); }
+  100% { opacity: 0; transform: translate(21px, -8px); }
+}
+.montos .chocolate rect { fill: #4a2a16; stroke: #2a1a10; stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.humeando .chocolate rect { animation: caer .45s ease-in .2s both; }
+.humeando .chocolate rect:nth-child(2) { animation-delay: .4s; }
+.humeando .chocolate rect:nth-child(3) { animation-delay: .6s; }
+@keyframes untar { 0% { opacity: 1; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
+@keyframes caer { 0% { opacity: 1; transform: translateY(-18px) rotate(-30deg); } 80% { transform: translateY(1px) rotate(15deg); } 100% { opacity: 1; transform: translateY(0) rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { .humeando svg { animation: none; } }

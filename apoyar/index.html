@@ -6,7 +6,7 @@
   <title>Donaciones — Solvorn World</title>
   <meta name="description" content="Si Notas Solvorn te es de utilidad, puedes apoyar la causa con una donación por Yape.">
   <link rel="icon" href="../img/notas-solvorn.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/estilo.css?v=2">
+  <link rel="stylesheet" href="../css/estilo.css?v=5">
 </head>
 <body>
   <!-- Esta página NO se enlaza desde las apps ni desde Google Play (la política de pagos de Play lo prohíbe). -->
@@ -33,12 +33,55 @@
     <!-- «download» hace que el navegador guarde la imagen en vez de abrirla: para yapear con un QR hay que tenerlo en el teléfono. -->
     <a class="descarga" href="../img/yape-qr.jpg" download="yape-solvorn-world.jpg">↓ Descargar QR</a>
 
-    <!-- Yape no tiene enlace con monto fijo para cuentas personales: estas tarjetas son una guía y copian el monto al tocarlas. -->
+    <!-- Yape no tiene enlace con monto fijo para cuentas personales: estas tarjetas son una guía del monto.
+         Al tocarlas sale humito y se copia un mensaje de agradecimiento para pegarlo en el yapeo. -->
     <div class="montos">
-      <button type="button" data-monto="1"><b>S/ 1</b><small>cafecito</small></button>
-      <button type="button" data-monto="3"><b>S/ 3</b><small>café grande</small></button>
-      <button type="button" data-monto="5"><b>S/ 5</b><small>café con pan</small></button>
-      <button type="button" data-monto="12"><b>S/ 12</b><small>ultra capuchino</small></button>
+      <button type="button" data-mensaje="Un cafecito siempre levanta la moral y te hace sonreír :D">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <g class="vapor"><path d="M41 32 q-3 -5 0 -10 q3 -5 0 -10"/></g>
+          <ellipse class="plato" cx="41" cy="66" rx="22" ry="4"/>
+          <path class="asa" d="M53 47 a6 6 0 0 1 0 12"/>
+          <path class="taza" d="M29 42 h24 v10 a10 10 0 0 1 -10 10 h-4 a10 10 0 0 1 -10 -10 z"/>
+          <ellipse class="liquido" cx="41" cy="42" rx="12" ry="2.5"/>
+        </svg>
+        <b>S/ 1</b><small>cafecito</small>
+      </button>
+      <button type="button" data-mensaje="Un gran café recarga tus energías al 100%">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <g class="vapor"><path d="M30 28 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M38 26 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M46 28 q-3 -5 0 -10 q3 -5 0 -10"/></g>
+          <path class="asa" d="M54 40 h3 a8 8 0 0 1 0 16 h-3"/>
+          <rect class="taza" x="22" y="34" width="32" height="36" rx="5"/>
+          <ellipse class="liquido" cx="38" cy="36" rx="14" ry="2.5"/>
+          <path class="detalle" d="M28 48 h20 M28 54 h14"/>
+        </svg>
+        <b>S/ 3</b><small>café grande</small>
+      </button>
+      <button type="button" data-mensaje="Con la barriga llena el corazón contento para seguir trabajando :D">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <g class="vapor"><path d="M20 34 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M26 32 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M32 34 q-3 -5 0 -10 q3 -5 0 -10"/></g>
+          <ellipse class="plato" cx="40" cy="68" rx="34" ry="4"/>
+          <path class="asa" d="M38 46 a5.5 5.5 0 0 1 0 11"/>
+          <path class="taza" d="M15 42 h23 v10 a10 10 0 0 1 -10 10 h-3 a10 10 0 0 1 -10 -10 z"/>
+          <ellipse class="liquido" cx="26.5" cy="42" rx="11.5" ry="2.5"/>
+          <path class="pan" d="M44 64 c-2 -12 6 -18 15 -18 s17 6 15 18 z"/>
+          <path class="detalle" d="M52 52 q7 -4 14 0 M59 48 v6"/>
+          <path class="mantequilla" d="M49 52 q4 -5 10 -5 q7 0 11 5 q-2 2 -4 .5 q-3 2 -6 .3 q-3 1.8 -6 0 q-3 1.5 -5 -.8 z"/>
+          <g class="cuchillo"><path class="hoja" d="M48 49.5 L55 44.3 q1.4 -.8 1.9 .6 L49.2 50.6 z"/><path class="mango" d="M56 44.2 l5 -3.4 q1.6 -.9 2.2 .5 q.5 1.3 -1 2.2 l-5 3.4 z"/></g>
+        </svg>
+        <b>S/ 5</b><small>café con pan</small>
+      </button>
+      <button type="button" data-mensaje="Andamos pudientes 7u7 brindemos con un sano &quot;Salud&quot;">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <g class="vapor"><path d="M33 22 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M40 20 q-3 -5 0 -10 q3 -5 0 -10"/><path d="M47 22 q-3 -5 0 -10 q3 -5 0 -10"/></g>
+          <path class="vaso" d="M25 36 h30 l-4 34 h-22 z"/>
+          <path class="liquido" d="M27 48 h26 l-2.6 22 h-20.8 z"/>
+          <path class="espuma" d="M23 38 c0 -10 6 -12 9 -12 c2 -4 14 -4 16 0 c3 0 9 2 9 12 z"/>
+          <circle class="canela" cx="34" cy="32" r="1.3"/><circle class="canela" cx="42" cy="29" r="1.3"/><circle class="canela" cx="47" cy="33" r="1.3"/>
+          <g class="chocolate"><rect x="29" y="28" width="4.5" height="4.5" rx=".8"/><rect x="38.5" y="25" width="4.5" height="4.5" rx=".8"/><rect x="46" y="29" width="4.5" height="4.5" rx=".8"/></g>
+          <path class="detalle" d="M40 61 c-3 -3 -6 -5 -4 -7.5 c1.5 -1.5 3.5 -.5 4 1 c.5 -1.5 2.5 -2.5 4 -1 c2 2.5 -1 4.5 -4 7.5 z"/>
+        </svg>
+        <b>S/ 12</b><small>ultra capuchino</small>
+      </button>
     </div>
     <p class="suave" style="margin-top:18px">Escanéalo desde la app de Yape o de tu banca móvil.</p>
     <p class="suave aviso-copiado" aria-live="polite"></p>
@@ -50,18 +93,19 @@
   </footer>
 
   <script>
-    // Al tocar una tarjeta se marca y se copia el monto al portapapeles (si el navegador lo permite).
+    // Al tocar una taza: se marca, sale humito y se copia su mensaje de agradecimiento al portapapeles.
     var aviso = document.querySelector('.aviso-copiado');
-    document.querySelectorAll('.montos button').forEach(function (boton) {
+    var tazas = document.querySelectorAll('.montos button');
+    tazas.forEach(function (boton) {
       boton.addEventListener('click', function () {
-        document.querySelectorAll('.montos button').forEach(function (b) { b.classList.remove('activo'); });
-        boton.classList.add('activo');
-        var monto = boton.dataset.monto;
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(monto).then(function () {
-            aviso.textContent = 'Monto S/ ' + monto + ' copiado. Pégalo en Yape al yapear.';
-          }, function () { aviso.textContent = ''; });
-        }
+        tazas.forEach(function (b) { b.classList.remove('activo', 'humeando'); });
+        void boton.offsetWidth; // reinicia la animación si se toca la misma taza otra vez
+        boton.classList.add('activo', 'humeando');
+        var mensaje = boton.dataset.mensaje;
+        var listo = function () { aviso.textContent = 'Mensaje de agradecimiento copiado, recuerda enviarnos el mensajito al yapear.'; };
+        var sinCopiar = function () { aviso.textContent = 'Copia este mensajito y envíanoslo al yapear: «' + mensaje + '»'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(mensaje).then(listo, sinCopiar);
+        else sinCopiar();
       });
     });
   </script>
